@@ -1,0 +1,160 @@
+.name-entry-bg {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #0f2027, #203a43, #2c5364);
+    padding: 16px;
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 1;
+    /* Prevent scroll when keyboard appears */
+    overflow: hidden;
+}
+
+.name-entry-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(14px, 3vh, 22px);
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 220, 80, 0.4);
+    border-radius: 20px;
+    padding: clamp(28px, 6vw, 52px) clamp(20px, 8vw, 60px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 60px rgba(255, 220, 80, 0.12), 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: cardFloatIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Don't exceed screen width on mobile */
+    width: min(420px, 95vw);
+}
+
+@keyframes cardFloatIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.bird-icon {
+    font-size: clamp(44px, 12vw, 68px);
+    animation: birdBob 1s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 16px rgba(255, 220, 80, 0.6));
+}
+
+.neil-icon-img {
+    width: clamp(90px, 20vw, 140px);
+    height: clamp(90px, 20vw, 140px);
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 18px rgba(255, 220, 80, 0.75));
+}
+
+@keyframes birdBob {
+    from {
+        transform: translateY(0px) rotate(-5deg);
+    }
+
+    to {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+.game-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(18px, 6vw, 32px);
+    color: #ffdc50;
+    text-shadow: 0 0 20px rgba(255, 220, 80, 0.7), 3px 3px 0 #c8680a;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.subtitle {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(7px, 2vw, 10px);
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.name-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+}
+
+.name-input {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(11px, 3vw, 14px);
+    width: 100%;
+    /* Tall enough for easy mobile tap */
+    padding: 16px 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 220, 80, 0.5);
+    border-radius: 12px;
+    color: #fff;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    /* Prevent zoom on focus in iOS (needs font-size >= 16px equivalent) */
+    font-size: 16px;
+}
+
+.name-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.name-input:focus {
+    border-color: #ffdc50;
+    box-shadow: 0 0 20px rgba(255, 220, 80, 0.3);
+}
+
+.error-msg {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(7px, 2vw, 9px);
+    color: #ff6b6b;
+    text-align: center;
+}
+
+.play-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(13px, 3.5vw, 16px);
+    /* Big tap target */
+    width: 100%;
+    padding: 18px 24px;
+    min-height: 58px;
+    background: linear-gradient(135deg, #ffdc50, #ff9500);
+    color: #1a1a2e;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 6px 0 #c8680a, 0 0 28px rgba(255, 150, 0, 0.35);
+    touch-action: manipulation;
+}
+
+.play-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #c8680a, 0 0 38px rgba(255, 150, 0, 0.55);
+}
+
+.play-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #c8680a;
+}
+
+.hint {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(6px, 1.8vw, 9px);
+    color: rgba(255, 255, 255, 0.32);
+    letter-spacing: 1px;
+    text-align: center;
+}

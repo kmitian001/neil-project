@@ -1,0 +1,33 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  /* Use dvh for accurate mobile viewport (excludes browser chrome) */
+  height: 100dvh;
+  overflow: hidden;
+  background: #0a0e1a;
+  font-family: 'Press Start 2P', monospace;
+  /* Prevent pull-to-refresh and scroll bounce on mobile */
+  overscroll-behavior: none;
+  /* Prevent text selection during taps */
+  user-select: none;
+  -webkit-user-select: none;
+  /* Remove tap highlight on mobile */
+  -webkit-tap-highlight-color: transparent;
+  /* Prevent double-tap zoom */
+  touch-action: manipulation;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+}
